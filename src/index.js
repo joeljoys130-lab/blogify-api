@@ -1,12 +1,15 @@
-const http = require('http');
+const experss = require('express');
+const app = experss();
+const postRoutes = require('./routes/post.routes');
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end('Blogify API is running!');
-});
-
+app.use('/api', postRoutes);
 const PORT = 3000;
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.get('/', (req, res) => {
+    res.send('Hello, World!');
 });
+app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
+
+module.exports = app;
